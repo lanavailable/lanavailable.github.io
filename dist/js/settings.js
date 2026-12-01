@@ -1,3 +1,7 @@
+function fetchURL(sheetName) {
+    return `https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/${sheetName}`;
+}
+
 const deployID = 'AKfycbxIcm-pHx-wErsvnFsTGP98yCZtjLK48H_qA5RyXjBQcb_scTNA4zK6nFWKdYXW2hj2xA';
 const sheetID = `1KtJZcZgnMaEASjh9C7RHp5jV16cmjj56PXduyMKd_z8`;
 

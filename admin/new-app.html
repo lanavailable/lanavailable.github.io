@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Lana | RP Tracker</title>
+        <title>@@siteTitle</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!--Styles-->
@@ -138,12 +138,12 @@
 </form>
 <script>
     let storedApps = [];
-    fetch(`https://opensheet.elk.sh/${sheetID}/Characters`)
+    fetch(fetchURL('Characters'))
     .then((response) => response.json())
     .then((charData) => {
         storedCharacters = [...charData];
         
-        fetch(`https://opensheet.elk.sh/${sheetID}/Freeforms`)
+        fetch(fetchURL('Freeforms'))
         .then((response) => response.json())
         .then((appData) => {
             storedApps = [...appData];

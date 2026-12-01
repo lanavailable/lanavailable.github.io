@@ -916,9 +916,6 @@ function getMonthNum(monthName) {
 
     return month;
 }
-function fetchURL(sheetName) {
-    return `https://opensheet.de-luxe-cornsnakes.workers.dev/${sheetID}/${sheetName}`;
-}
 
 /***** FORM UTILITIES *****/
 function addRow(e) {

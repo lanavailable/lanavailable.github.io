@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Lana | RP Tracker</title>
+        <title>@@siteTitle</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!--Styles-->
@@ -246,28 +246,27 @@
     <button type="submit" class="fullWidth">Submit</button>
 </form>
 <script>
+    fetch(fetchURL('Characters'))
+    .then((response) => response.json())
+    .then((characterData) => {
+        storedCharacters = [...characterData];
 
-    fetch(`https://opensheet.elk.sh/${sheetID}/Characters`)
+        fetch(fetchURL('Tagging'))
         .then((response) => response.json())
-        .then((characterData) => {
-            storedCharacters = [...characterData];
+        .then((tagData) => {
+            storedTags = [...tagData];
 
-            fetch(`https://opensheet.elk.sh/${sheetID}/Tagging`)
-                .then((response) => response.json())
-                .then((tagData) => {
-                    storedTags = [...tagData];
+            fetch(fetchURL('Partners'))
+            .then((response) => response.json())
+            .then((partnerData) => {
+                storedPartners = [...partnerData];
 
-                    fetch(`https://opensheet.elk.sh/${sheetID}/Partners`)
-                        .then((response) => response.json())
-                        .then((partnerData) => {
-                            storedPartners = [...partnerData];
-
-                        }).then(() => {
-                        initEditCharacterSelect(document.querySelector('[data-form="edit-character"] #character'), storedCharacters);
-                        document.querySelector('#loading').remove();
-                    });
-                });
+            }).then(() => {
+                initEditCharacterSelect(document.querySelector('[data-form="edit-character"] #character'), storedCharacters);
+                document.querySelector('#loading').remove();
+            });
         });
+    });
 </script>
             </section>
         </main>

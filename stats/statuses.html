@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Lana | RP Tracker</title>
+        <title>@@siteTitle</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!--Styles-->
@@ -111,10 +111,10 @@
     <canvas id="all"></canvas>
 </div>
 <script>
-    fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+    fetch(fetchURL('Threads'))
     .then((response) => response.json())
     .then((threadData) => {
-        fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+        fetch(fetchURL('Sites'))
         .then((response) => response.json())
         .then((siteData) => {
             //set overall variables
@@ -141,10 +141,10 @@
     <canvas id="ichor"></canvas>
 </div>
 <script>
-    fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+    fetch(fetchURL('Threads'))
     .then((response) => response.json())
     .then((threadData) => {
-        fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+        fetch(fetchURL('Sites'))
         .then((response) => response.json())
         .then((siteData) => {
             //set overall variables
